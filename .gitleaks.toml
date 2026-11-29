@@ -1,0 +1,39 @@
+# Gitleaks Configuration for CodeBattle Arena
+# Documentation: https://github.com/gitleaks/gitleaks
+
+title = "CodeBattle Arena Gitleaks Configuration"
+
+[extend]
+# Inherit all standard Gitleaks rules (AWS, Stripe, Clerk, JWT, Private Keys, Slack, GitHub Tokens, etc.)
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for harmless mock test credentials, public frontend keys, and generated assets"
+
+# Ignore dependencies, build output, lockfiles, and static font assets
+paths = [
+    '''(^|/)node_modules/''',
+    '''(^|/)dist/''',
+    '''(^|/)build/''',
+    '''(^|/)\.git/''',
+    '''(^|/)package-lock\.json''',
+    '''(^|/)client/public/LandingPage/fonts/''',
+    '''(^|/)client/private/privasset/''',
+    '''(^|/)\.githooks/'''
+]
+
+# Regexes for intentional mock/test values that are not production secrets
+regexes = [
+    # Mock Clerk secret key used purely in automated CI/CD test containers
+    '''sk_test_mocksecretkeyforci\w*''',
+    
+    # Clerk publishable keys (public by design for client-side authentication, not secrets)
+    '''pk_test_[a-zA-Z0-9_\-\.]+''',
+    
+    # Localhost MongoDB test database URIs
+    '''mongodb://localhost:27017/[a-zA-Z0-9_\-]+''',
+    
+    # Mock / Example token references in docs or scripts
+    '''pk_test_Y2xlcmsuZXhhbXBsZS5jb20k''',
+    '''ALPHACODER-VERIFIED-AUTH-HASH-2026'''
+]
