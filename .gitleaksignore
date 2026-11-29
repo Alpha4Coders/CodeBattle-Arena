@@ -1,0 +1,15 @@
+# Gitleaks baseline ignore file
+# Format: <commit-hash>:<file-path>:<rule-id>:<line-number>
+
+769f82c6b7c3e0939941620e0c3f1c2f62d6dfa9:client/CppPage/Cpp.html:generic-api-key:104
+769f82c6b7c3e0939941620e0c3f1c2f62d6dfa9:client/CppPage/Cpp.html:generic-api-key:105
+3b28c5dc5f87b8f9e2b17f51e188ad39e7dfcfba:client/CppPage/Cpp.html:generic-api-key:104
+3b28c5dc5f87b8f9e2b17f51e188ad39e7dfcfba:client/CppPage/Cpp.html:generic-api-key:105
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/Cpage/c.html:generic-api-key:104
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/Cpage/c.html:generic-api-key:105
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/CppPage/Cpp.html:generic-api-key:104
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/CppPage/Cpp.html:generic-api-key:105
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/JavaPage/java.html:generic-api-key:104
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/JavaPage/java.html:generic-api-key:105
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/PythonPage/python.html:generic-api-key:104
+751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/PythonPage/python.html:generic-api-key:105

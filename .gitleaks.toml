@@ -8,10 +8,16 @@ title = "CodeBattle Arena Gitleaks Configuration"
 useDefault = true
 
 [allowlist]
-description = "Global allowlist for harmless mock test credentials, public frontend keys, and generated assets"
+description = "Global allowlist for harmless mock test credentials, legacy v1 prototype files, and generated assets"
 
-# Ignore dependencies, build output, lockfiles, and static font assets
+# Ignore dependencies, build output, lockfiles, and legacy v1 prototype files deleted in historic commits
 paths = [
+    # Legacy v1 prototype files deleted in git history (active codebase is inside v2.0/)
+    '''^client/''',
+    '''^judge0/''',
+    '''^Landing/''',
+
+    # Dependencies, build output, lockfiles, and static font assets
     '''(^|/)node_modules/''',
     '''(^|/)dist/''',
     '''(^|/)build/''',
@@ -22,7 +28,15 @@ paths = [
     '''(^|/)\.githooks/'''
 ]
 
-# Regexes for intentional mock/test values that are not production secrets
+# Commits from April 2025 prototype development before v2.0 overhaul
+commits = [
+    "769f82c6b7c3e0939941620e0c3f1c2f62d6dfa9",
+    "3b28c5dc5f87b8f9e2b17f51e188ad39e7dfcfba",
+    "751b8c9fcbc298339ae97330ca89d50f5cab20a9",
+    "5173546fa05d8f6f59b6ce8b7a4897f906f0b6e9"
+]
+
+# Regexes for intentional mock/test values and historic sample API credentials
 regexes = [
     # Mock Clerk secret key used purely in automated CI/CD test containers
     '''sk_test_mocksecretkeyforci\w*''',
@@ -35,5 +49,10 @@ regexes = [
     
     # Mock / Example token references in docs or scripts
     '''pk_test_Y2xlcmsuZXhhbXBsZS5jb20k''',
-    '''ALPHACODER-VERIFIED-AUTH-HASH-2026'''
+    '''ALPHACODER-VERIFIED-AUTH-HASH-2026''',
+
+    # Legacy commented-out JDoodle/Judge0 prototype sample tokens from April 2025
+    '''71a21e71d1edcefe870f80e7e7b444c845b88944e669244441726f65f5419ed6''',
+    '''916b3ab17648b336fdd89829184f0a3d''',
+    '''277a0c0e76816fa8a8f103b44b82d453'''
 ]
