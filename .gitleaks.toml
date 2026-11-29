@@ -33,7 +33,9 @@ commits = [
     "769f82c6b7c3e0939941620e0c3f1c2f62d6dfa9",
     "3b28c5dc5f87b8f9e2b17f51e188ad39e7dfcfba",
     "751b8c9fcbc298339ae97330ca89d50f5cab20a9",
-    "5173546fa05d8f6f59b6ce8b7a4897f906f0b6e9"
+    "5173546fa05d8f6f59b6ce8b7a4897f906f0b6e9",
+    "3f0dbafd0a9adfd2dbf7525de9368dbcf9fce55f",
+    "5dc466910177d7467151e5e90f42d98a2af78603"
 ]
 
 # Regexes for intentional mock/test values and historic sample API credentials
@@ -54,5 +56,11 @@ regexes = [
     # Legacy commented-out JDoodle/Judge0 prototype sample tokens from April 2025
     '''71a21e71d1edcefe870f80e7e7b444c845b88944e669244441726f65f5419ed6''',
     '''916b3ab17648b336fdd89829184f0a3d''',
-    '''277a0c0e76816fa8a8f103b44b82d453'''
+    '''277a0c0e76816fa8a8f103b44b82d453''',
+
+    # EmailJS client-side public key (intended for frontend browser usage)
+    '''jS_OjCoYjCk6NEZxd''',
+
+    # Historic test key from commit 3f0dbafd
+    '''sk_test_JHfLd1ZIzg2azGqvUPPZmnHpFPJpJC9gVtPCo8P89G'''
 ]

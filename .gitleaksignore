@@ -13,3 +13,5 @@
 751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/JavaPage/java.html:generic-api-key:105
 751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/PythonPage/python.html:generic-api-key:104
 751b8c9fcbc298339ae97330ca89d50f5cab20a9:client/private/PythonPage/python.html:generic-api-key:105
+5dc466910177d7467151e5e90f42d98a2af78603:v2.0/client/private/HomePage/codigo.html:generic-api-key:493
+3f0dbafd0a9adfd2dbf7525de9368dbcf9fce55f:.env:stripe-access-token:3
