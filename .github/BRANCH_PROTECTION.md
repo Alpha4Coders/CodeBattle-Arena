@@ -45,7 +45,7 @@ Navigate to **Repository Settings** > **Rules** > **Rulesets** (or **Branches** 
      - `🧪 Automated Test Suites (Node 22.x)`
      - `🌐 System End-to-End API Health Check`
      - `🔒 Security & Vulnerability Scan`
-     - `🔑 Gitleaks Secret Scanning`
+     - `🚨 Gitleaks Automated Secret Scan`
      - `📦 Dependency Vulnerability Review`
    - Require branches to be up to date before merging: **Enabled**.
 5. **Require Conversation Resolution before merging**: Enabled (all review comments must be marked resolved).
