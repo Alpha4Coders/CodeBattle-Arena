@@ -181,20 +181,22 @@ function applyFilters() {
     const now = new Date();
     
     switch (currentFilter) {
-        case 'week':
+        case 'week': {
             const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);
             filteredData = leaderboardData.filter(user => {
                 if (!user.lastSolvedDate) return false;
                 return new Date(user.lastSolvedDate) >= weekAgo;
             });
             break;
-        case 'month':
+        }
+        case 'month': {
             const monthAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
             filteredData = leaderboardData.filter(user => {
                 if (!user.lastSolvedDate) return false;
                 return new Date(user.lastSolvedDate) >= monthAgo;
             });
             break;
+        }
         default:
             filteredData = [...leaderboardData];
     }

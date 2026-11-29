@@ -201,7 +201,9 @@ export class AptitudeDBHandler {
             try {
                 const user = await UserDBHandler.Users.findOne({ userID: userId });
                 if (user?.name) username = user.name;
-            } catch (e) { }
+            } catch (e) {
+                // Fallback to default username if database lookup fails
+            }
         }
         return { userId, username };
     }

@@ -24,6 +24,10 @@
     "ArenaEffects": "readonly",
     "AIAssistanceManager": "readonly",
     "ProblemLoader": "readonly",
+    "CertificateGenerator": "readonly",
+    "RevisionExporter": "readonly",
+    "jspdf": "readonly",
+    "jsPDF": "readonly",
     "emailjs": "readonly",
     "swal": "readonly"
   },
@@ -35,6 +39,7 @@
     "no-unused-vars": "warn",
     "no-console": "off",
     "no-undef": "error",
+    "no-empty": ["error", { "allowEmptyCatch": true }],
     "no-dupe-class-members": "warn",
     "no-useless-escape": "warn"
   },
@@ -42,6 +47,7 @@
     "node_modules/",
     "dist/",
     "build/",
+    "**/*_clean.js",
     "client/public/LandingPage/fonts/",
     "client/private/privasset/"
   ]

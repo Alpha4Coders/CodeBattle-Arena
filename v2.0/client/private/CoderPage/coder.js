@@ -902,7 +902,9 @@ document.addEventListener('DOMContentLoaded', function() {
         try {
           var stored = JSON.parse(localStorage.getItem('selectedProblem'));
           if (stored && stored.difficulty) difficulty = stored.difficulty;
-        } catch(e) {}
+        } catch(e) {
+          /* ignore parse error */
+        }
       }
       if (difficulty === 'easy') {
         window.location.href = '../Easy/beginner.html';

@@ -1,0 +1,54 @@
+# Dependabot Automated Security Updates Configuration
+version: 2
+updates:
+  # Root npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "Alpha4Coders"
+    labels:
+      - "dependencies"
+      - "security"
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+
+  # v2.0 Platform npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/v2.0"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:30"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "Alpha4Coders"
+    labels:
+      - "dependencies"
+      - "v2.0"
+      - "security"
+    groups:
+      v2-dependencies:
+        patterns:
+          - "*"
+
+  # GitHub Actions Workflow Updates
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    labels:
+      - "ci-cd"
+      - "devops"

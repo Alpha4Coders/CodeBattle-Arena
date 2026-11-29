@@ -92,9 +92,8 @@ jobs:
 
       - name: Code Quality & Lint Scan
         run: |
-          echo "🔍 Running linter..."
-          npm run lint || echo "⚠️ Non-critical lint warnings noted."
-        continue-on-error: true
+          echo "🔍 Running linter and code quality checks..."
+          npm run lint
 
   # ========================================================
   # STAGE 3: Unit & Integration Test Suites
