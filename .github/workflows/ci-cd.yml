@@ -26,9 +26,10 @@ jobs:
 
       - name: Validate Commit Message Format
         if: github.event_name == 'push'
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           echo "🔍 Checking commit message convention..."
-          COMMIT_MSG="${{ github.event.head_commit.message }}"
           echo "Head Commit Message: $COMMIT_MSG"
           
           # Regex for Conventional Commits with scope: feat(frontend): ..., fix(backend): ...
@@ -41,19 +42,67 @@ jobs:
             echo "✅ Commit message follows conventional format."
           fi
 
-      - name: Verify PR Description Checklist
+      - name: Verify PR Title, Branch & Format Checklist
         if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          echo "🔍 Checking Pull Request description..."
-          PR_BODY="${{ github.event.pull_request.body }}"
-          
-          # Check for key component declarations (Frontend, Backend, System/DevOps)
-          echo "Checking component impact declarations..."
-          if [[ "$PR_BODY" =~ "Frontend" ]] || [[ "$PR_BODY" =~ "Backend" ]] || [[ "$PR_BODY" =~ "System" ]] || [[ "$PR_BODY" =~ "Aptitude" ]]; then
-            echo "✅ Component updates properly specified in PR description."
-          else
-            echo "ℹ️ Notice: Please ensure your PR description specifies affected components (Frontend/Backend/System)."
-          fi
+          node -e '
+            const body = process.env.PR_BODY || "";
+            const title = process.env.PR_TITLE || "";
+            const branch = process.env.HEAD_REF || "";
+            const errors = [];
+
+            console.log("🔍 Validating Pull Request:", title);
+            console.log("🌿 Source Branch:", branch);
+
+            // 1. Validate PR Title (Conventional Commits)
+            const titleRegex = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-zA-Z0-9_-]+\))?: .+/;
+            if (!titleRegex.test(title.trim())) {
+              errors.push("PR Title must follow Conventional Commits format, e.g. `feat(aptitude): add timer pause` or `fix(server): resolve 500 error`.");
+            }
+
+            // 2. Validate PR Body is not empty
+            if (!body.trim()) {
+              errors.push("PR description cannot be empty. Please use the Pull Request template.");
+            } else {
+              // 3. Check Type of Change has at least one checked box
+              const typeSectionMatch = body.match(/### 📌 Type of Change[\s\S]*?(?=---|$)/);
+              if (!typeSectionMatch || !/-\s*\[[xX]\]/.test(typeSectionMatch[0])) {
+                errors.push("Please check at least one option (`[x]`) under `### 📌 Type of Change`.");
+              }
+
+              // 4. Check Detailed Description has actual content (not just blank template bullets)
+              const descMatch = body.match(/### 📝 Detailed Description of Updates[\s\S]*?(?=---|$)/);
+              const cleanedDesc = descMatch
+                ? descMatch[0]
+                    .replace(/### 📝 Detailed Description of Updates/, "")
+                    .replace(/<!--[\s\S]*?-->/g, "")
+                    .replace(/^\s*-\s*$/gm, "")
+                    .trim()
+                : "";
+              if (cleanedDesc.length < 10) {
+                errors.push("Please fill in `### 📝 Detailed Description of Updates` with what you added, fixed, or changed.");
+              }
+
+              // 5. Check Tests Passed / Verification Checklist has at least one checked test/lint box
+              const testSectionMatch = body.match(/### 🧪 Tests Passed & Verification Checklist[\s\S]*?(?=---|$)/) || body.match(/### 🛡️ Safety & Quality Verification Checklist[\s\S]*?(?=---|$)/);
+              if (!testSectionMatch || !/-\s*\[[xX]\]/.test(testSectionMatch[0])) {
+                errors.push("Please verify and check (`[x]`) the tests passed under `### 🧪 Tests Passed & Verification Checklist`.");
+              }
+            }
+
+            if (errors.length > 0) {
+              console.error("\n❌ Pull Request Format Validation Failed:");
+              errors.forEach((e, i) => console.error(`  ${i + 1}. ${e}`));
+              console.error("\nPlease update your PR title/description to match .github/PULL_REQUEST_TEMPLATE.md.");
+              process.exit(1);
+            }
+
+            console.log("✅ PR Title, Description, Type of Change, and Tests Checklist verified!");
+          '
 
   # ========================================================
   # STAGE 2: Code Quality & Syntax Verification

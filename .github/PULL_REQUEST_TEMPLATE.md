@@ -1,6 +1,7 @@
 ## 📋 Pull Request Summary
 
 ### 📌 Type of Change
+*Check at least one option (`[x]`):*
 - [ ] 🚀 `feat`: New feature (non-breaking change which adds functionality)
 - [ ] 🐛 `fix`: Bug fix (non-breaking change which fixes an issue)
 - [ ] 💅 `style`: Visual, UI/UX polish (neon-free, theme or typography)
@@ -13,7 +14,7 @@
 ---
 
 ### 📦 Affected Components & Systems
-*Please check all modules touched by this pull request:*
+*Check all modules touched by this pull request:*
 - [ ] **Frontend**:
   - [ ] Dashboard (`HomePage/codigo.html`, `codigo.css`, `script.js`)
   - [ ] Aptitude Hub (`Aptitude/aptitude.html`, `aptitude.css`, `aptitude.js`)
@@ -37,21 +38,22 @@
 ---
 
 ### 📝 Detailed Description of Updates
-<!-- Provide a clear, bulleted summary of what was added, modified, or removed: -->
+<!-- Required: Provide a clear, bulleted summary of what was added, modified, or removed -->
 - 
 - 
 
 ---
 
-### 🛡️ Safety & Quality Verification Checklist
-- [ ] **Local Tests**: `npm test` or `node server/testAptitude.js` executed and 100% passing.
-- [ ] **Syntax Verification**: `node -c` executed on modified files with zero syntax errors.
+### 🧪 Tests Passed & Verification Checklist
+*Required before merging to `main` (`[x]`):*
+- [ ] **Local Tests**: `cd v2.0 && npm test` (`node server/testAptitude.js`) executed and 100% passing.
+- [ ] **Lint & Syntax Check**: `cd v2.0 && npm run lint` and `node -c` executed with 0 errors.
 - [ ] **UI/UX Standard**: Neon-free styling verified; clean, professional contrast adhering to dark/light themes.
 - [ ] **Anti-Cheating & Safe Exam Mode**: Verified tab-switch violation monitor and fullscreen lock if touching assessments.
-- [ ] **Security**: Verified zero answer keys or solutions are leaked in client API payloads.
+- [ ] **Security**: Verified zero answer keys, secrets, or credentials are exposed in client payloads or commits.
 - [ ] **Mobile Responsiveness**: Layouts verified on both desktop and mobile viewports.
 
 ---
 
-### 📸 Screenshots or Verification Logs (Optional)
-<!-- Attach screenshots or terminal test output if applicable -->
+### 📸 Screenshots or Test Output Logs
+<!-- Paste terminal test output (`npm test`, `npm run lint`) or UI screenshots here -->

@@ -1,19 +1,19 @@
 # CodeBattle Arena - Global Code Owners
 # Learn more: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-# Global repository owners (all files by default)
-* @Alpha4Coders
+# Global repository owners (any PR to main requires approval from at least one Code Owner)
+* @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
 
 # CI/CD Workflows, Security, & DevOps Infrastructure
-/.github/ @Alpha4Coders
+/.github/ @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
 
 # Core Server & Database Endpoints
-/v2.0/server/ @Alpha4Coders
+/v2.0/server/ @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
 
 # Aptitude Arena & Assessment Engine
-/v2.0/client/private/Aptitude/ @Alpha4Coders
-/v2.0/server/aptitude*.js @Alpha4Coders
+/v2.0/client/private/Aptitude/ @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
+/v2.0/server/aptitude*.js @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
 
 # Competitive Coding Arena & WebSockets
-/v2.0/client/private/Arena/ @Alpha4Coders
-/v2.0/server/arena*.js @Alpha4Coders
+/v2.0/client/private/Arena/ @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
+/v2.0/server/arena*.js @Vortex-16 @Rouvik @Dealer-09 @PixelPioneer404
