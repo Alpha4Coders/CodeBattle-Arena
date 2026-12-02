@@ -1327,3 +1327,43 @@ body.dark-theme .search-box input {
     color: var(--accent-rose) !important;
     border: 1px solid rgba(244, 63, 94, 0.3) !important;
 }
+
+/* ==========================================================================
+   Topic Study Material
+   ========================================================================== */
+.study-material {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.study-material[hidden] {
+    display: none;
+}
+
+.study-material h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.study-material ul {
+    list-style: none;
+}
+
+.study-material li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--text-primary);
+}
+
+.study-material li div {
+    display: flex;
+    gap: 8px;
+}

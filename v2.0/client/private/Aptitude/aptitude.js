@@ -230,13 +230,50 @@ async function openTopicDetail(topicId) {
         renderPracticeSets(currentTopic.practiceSets);
         renderMockSets(currentTopic.mockSets);
         loadLeaderboard();
-
+        renderStudyMaterial(currentTopic.topicId);
         // Default to Cheat Sheet or Practice
         switchTopicTab('cheatSheet');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
         console.error("Error opening topic detail:", error);
     }
+}
+// Show the PDFs for the open topic, or hide the section if there are none
+function renderStudyMaterial(topicId) {
+    const section = document.getElementById('studyMaterialSection');
+    const list = document.getElementById('studyMaterialList');
+    if (!section || !list) return;
+
+    list.replaceChildren(); // remove the previous topic's links
+
+    const materials = (typeof STUDY_MATERIALS !== 'undefined' && STUDY_MATERIALS[topicId]) || [];
+    section.hidden = materials.length === 0;
+
+    materials.forEach(material => {
+        const item = document.createElement('li');
+
+        const title = document.createElement('span');
+        title.textContent = material.title;
+
+        const view = document.createElement('a');
+        view.className = 'nav-btn primary';
+        view.textContent = 'View';
+        view.href = material.file;
+        view.target = '_blank';
+        view.rel = 'noopener';
+
+        const download = document.createElement('a');
+        download.className = 'nav-btn';
+        download.textContent = 'Download';
+        download.href = material.file;
+        download.download = material.file.split('/').pop();
+
+        const actions = document.createElement('div');
+        actions.append(view, download);
+
+        item.append(title, actions);
+        list.appendChild(item);
+    });
 }
 
 // Switch Detail Tab
