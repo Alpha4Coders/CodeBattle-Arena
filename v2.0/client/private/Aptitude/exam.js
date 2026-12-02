@@ -593,6 +593,12 @@ function renderResultsOverlay(results) {
     const bannerMsg = document.getElementById('resultBannerMessage');
     const btnGoToPreLearn = document.getElementById('btnGoToPreLearn');
     const btnGoNextSet = document.getElementById('btnGoNextSet');
+    const btnDownloadCert = document.getElementById('btnDownloadCert');
+
+    if (btnDownloadCert) {
+        const unlockedCert = (examData.type === 'practice' && examData.setNumber === 4 && results.passed);
+        btnDownloadCert.style.display = unlockedCert ? 'inline-flex' : 'none';
+    }
 
     if (results.passed) {
         banner.className = 'result-banner passed';
@@ -652,7 +658,18 @@ window.downloadCertificateFromResults = function() {
         return;
     }
     const topicName = examData.topicId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-    const studentName = localStorage.getItem('codigo_username') || localStorage.getItem('username') || "Candidate";
+    let studentName = null;
+    if (typeof Clerk !== 'undefined' && Clerk.user) {
+        studentName = Clerk.user.fullName
+            || [Clerk.user.firstName, Clerk.user.lastName].filter(Boolean).join(' ')
+            || Clerk.user.username;
+    }
+    studentName = studentName || localStorage.getItem('codigo_username') || localStorage.getItem('username') || localStorage.getItem('userName');
+    if (!studentName) {
+        const entered = window.prompt('Enter your full name for the Certificate:', 'Candidate');
+        studentName = (entered && entered.trim()) ? entered.trim() : 'Candidate';
+        localStorage.setItem('codigo_username', studentName);
+    }
 
     if (typeof CertificateGenerator !== 'undefined') {
         CertificateGenerator.download({

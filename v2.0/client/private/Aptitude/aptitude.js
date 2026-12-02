@@ -230,6 +230,7 @@ async function openTopicDetail(topicId) {
         renderMockSets(currentTopic.mockSets);
         loadLeaderboard();
         renderStudyMaterial(currentTopic.topicId);
+        updateTopicCertificateButton();
         // Default to Cheat Sheet or Practice
         switchTopicTab('cheatSheet');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -473,30 +474,76 @@ function renderMockSets(mockSets) {
     }).join('');
 }
 
-// Export Current Topic Module for Revision
+function getCandidateDisplayName() {
+    if (typeof Clerk !== 'undefined' && Clerk.user) {
+        const clerkName = Clerk.user.fullName
+            || [Clerk.user.firstName, Clerk.user.lastName].filter(Boolean).join(' ')
+            || Clerk.user.username;
+        if (clerkName) return clerkName;
+    }
+    const stored = localStorage.getItem('codigo_username') || localStorage.getItem('username') || localStorage.getItem('userName');
+    if (stored) return stored;
+    const entered = window.prompt('Enter your full name for the Certificate:', 'Candidate');
+    if (entered && entered.trim()) {
+        localStorage.setItem('codigo_username', entered.trim());
+        return entered.trim();
+    }
+    return 'Candidate';
+}
+
+function updateTopicCertificateButton() {
+    const btn = document.getElementById('btnTopicCert');
+    if (!btn || !currentTopic) return;
+    const passedCount = (currentTopic.practiceSets || []).filter(s => s.isPassed).length;
+    if (passedCount >= 4) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+        btn.innerHTML = '<span>🎓 Download Certificate</span>';
+        btn.title = 'All 4 Practice Sets completed! Click to download your Official Certificate.';
+    } else {
+        btn.disabled = true;
+        btn.style.opacity = '0.55';
+        btn.style.cursor = 'not-allowed';
+        btn.innerHTML = `<span>🔒 Certificate (${passedCount}/4 Sets)</span>`;
+        btn.title = `Complete all 4 Practice Sets with 80%+ to unlock Certificate (${passedCount}/4 completed).`;
+    }
+}
+
+// Export Current Topic Module for Revision (exports Study Material PDF if available + Revision Guide)
 window.exportCurrentTopicModule = function() {
     if (!currentTopic) return;
+    const materials = (typeof STUDY_MATERIALS !== 'undefined' && STUDY_MATERIALS[currentTopic.topicId]) || [];
+    if (materials.length > 0 && materials[0].file) {
+        window.open(materials[0].file, '_blank', 'noopener');
+    }
     if (typeof RevisionExporter !== 'undefined') {
         RevisionExporter.exportModuleRevision({
             topicTitle: currentTopic.title,
             category: currentTopic.category,
             description: currentTopic.description,
-            cheatSheet: currentTopic.cheatSheet
+            cheatSheet: currentTopic.cheatSheet,
+            studyMaterials: materials
         });
-    } else {
+    } else if (materials.length === 0) {
         alert("Revision exporter is initializing. Please try again.");
     }
 };
 
-// Download Official Certificate for Current Topic
+// Download Official Certificate for Current Topic (Requires all 4 Practice Sets passed)
 window.downloadCurrentTopicCertificate = function() {
     if (!currentTopic) return;
-    const studentName = localStorage.getItem('codigo_username') || localStorage.getItem('username') || "Valued Candidate";
+    const passedCount = (currentTopic.practiceSets || []).filter(s => s.isPassed).length;
+    if (passedCount < 4) {
+        alert(`Complete all 4 Practice Sets with 80%+ to unlock your Certificate (${passedCount}/4 completed).`);
+        return;
+    }
+    const studentName = getCandidateDisplayName();
     if (typeof CertificateGenerator !== 'undefined') {
         CertificateGenerator.download({
             studentName,
             topicTitle: `${currentTopic.title} Mastery`,
-            score: "Verified Mastery",
+            score: "4/4 Sets Passed",
             date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
         });
     } else {
