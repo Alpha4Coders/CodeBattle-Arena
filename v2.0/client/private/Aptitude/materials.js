@@ -22,8 +22,8 @@ const MATERIAL = {
     interest: { title: 'Simple & Compound Interest', file: QUANT_PATH + 'simple-compound-interest.pdf' },
     averages: { title: 'Averages', file: QUANT_PATH + 'averages.pdf' },
     partnership: { title: 'Partnership (no answer key)', file: QUANT_PATH + 'partnership.pdf' },
-    percentages: { title: 'Percentages', file: QUANT_PATH + 'percentages.pdf' },
-    progressions: { title: 'Progressions', file: QUANT_PATH + 'number-series.pdf' },
+    percentages: { title: 'Percentages', file: QUANT_PATH + 'Percentages.pdf' },
+    progressions: { title: 'Progressions', file: LOGICAL_PATH + 'number-series.pdf' },
 
     // Logical
     clocks: { title: 'Clocks', file: LOGICAL_PATH + 'clocks.pdf' },
@@ -39,7 +39,7 @@ const MATERIAL = {
 
 };
 
-export const STUDY_MATERIALS = {
+const STUDY_MATERIALS = {
     'speed-time-and-distance': [MATERIAL.timeDistanceSpeed, MATERIAL.races],
     'number-system': [MATERIAL.numbersHcfLcm],
     'hcf-and-lcm': [MATERIAL.numbersHcfLcm],
@@ -74,4 +74,6 @@ export const STUDY_MATERIALS = {
     'cube-and-cuboid': [MATERIAL.cubes],
     'direction-sense': [MATERIAL.directions]
 };
+
+window.STUDY_MATERIALS = STUDY_MATERIALS;
 

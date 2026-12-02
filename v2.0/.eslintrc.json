@@ -26,6 +26,7 @@
     "ProblemLoader": "readonly",
     "CertificateGenerator": "readonly",
     "RevisionExporter": "readonly",
+    "STUDY_MATERIALS": "readonly",
     "jspdf": "readonly",
     "jsPDF": "readonly",
     "emailjs": "readonly",
