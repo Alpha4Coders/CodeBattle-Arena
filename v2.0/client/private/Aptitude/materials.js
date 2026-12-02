@@ -39,7 +39,7 @@ const MATERIAL = {
 
 };
 
-const STUDY_MATERIALS = {
+export const STUDY_MATERIALS = {
     'speed-time-and-distance': [MATERIAL.timeDistanceSpeed, MATERIAL.races],
     'number-system': [MATERIAL.numbersHcfLcm],
     'hcf-and-lcm': [MATERIAL.numbersHcfLcm],

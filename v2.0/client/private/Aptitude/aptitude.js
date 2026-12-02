@@ -2,7 +2,7 @@
  * Aptitude Arena Client Controller
  * Handles categories, topics, cheat-sheet rendering, set unlocks, and leaderboards.
  */
-
+import { STUDY_MATERIALS } from "./materials";
 let currentCategory = 'quantitative';
 let currentTopic = null;
 let topicsData = [];
