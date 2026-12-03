@@ -199,7 +199,7 @@ function filterTopics() {
 // Open Topic Detail View
 async function openTopicDetail(topicId) {
     try {
-        const response = await fetch(`/api/aptitude/topic/${topicId}`);
+        const response = await fetch(`/api/aptitude/topic/${topicId}`, { cache: 'no-store' });
         const data = await response.json();
 
         if (!data.success || !data.topic) {

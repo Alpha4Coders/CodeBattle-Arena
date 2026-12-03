@@ -431,10 +431,31 @@
         }
     }
 
-    // Export to global scope
+    // Export to global scope (support both short and descriptive method names)
     global.RevisionExporter = {
         exportSet: exportSetRevision,
-        exportModule: exportModuleRevision
+        exportSetRevision: exportSetRevision,
+        exportModule: exportModuleRevision,
+        exportModuleRevision: function(arg) {
+            if (typeof arg === 'string') return exportModuleRevision(arg);
+            if (arg && arg.topicId) return exportModuleRevision(arg.topicId);
+            // Direct object passed from aptitude.js
+            const cheatSheet = arg?.cheatSheet || {};
+            const cheatSheetHtml = `
+                <h3>${esc(cheatSheet.title || arg?.topicTitle || 'Study Guide')}</h3>
+                <div>${cheatSheet.content || ''}</div>
+            `;
+            return exportSetRevision({
+                topicTitle: arg?.topicTitle || 'Aptitude Topic',
+                type: 'practice',
+                setNumber: 1,
+                score: 'Revision Guide',
+                netScore: '—',
+                totalQuestions: 0,
+                detailedAnswers: [],
+                cheatSheetHtml
+            });
+        }
     };
 
 })(window);
